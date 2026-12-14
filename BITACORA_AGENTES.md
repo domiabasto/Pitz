@@ -1,5 +1,30 @@
 # Bitácora de agentes — Pitz
 
+## 2026-12-14 17:10 — Claude — Inicio sin mapa; el Radar se abre al buscar
+
+**Módulos:** Buscar / Inicio (mecánico)
+**Rama / commit:** `claude/project-thread-7rktup` (PR #2)
+
+**Qué se hizo** (dueño 2026-12-14: «como en DomiRider, una pestaña tipo inicio con buscador; el mapa se abre cuando ya buscaste una pieza»)
+- Nueva pantalla de Inicio (sin mapa): «¿Qué pieza necesitas hoy?» con buscador grande y Envío/Recojo, pedidos en curso, búsquedas recientes (guardadas en el teléfono, se pueden borrar), 9 categorías que más se piden y acceso a pedir cotización.
+- Al buscar se abre el Radar; botón ← y el «atrás» del celular regresan al Inicio.
+- La pestaña «Buscar pieza» ahora se llama «Inicio».
+
+**Archivos clave**
+- `client/src/components/Inicio.tsx` — nueva
+- `client/src/pages/mecanico/Buscar.tsx` — Inicio ↔ Radar, historial
+- `client/src/App.tsx` — nombre de la pestaña
+
+**Base de datos:** ninguna
+
+**Validación:** pnpm check ✅ · pnpm test 25 ✅ · pnpm build ✅ · navegador 390×844 con datos simulados (inicio, buscar desde reciente, atrás, botón volver). Archivos de prueba borrados.
+
+**Pendiente / para el otro agente**
+- «Mis carros» guardados en Inicio (hoy el vehículo va en el texto de búsqueda).
+
+**Riesgos o cosas a NO tocar**
+- Ninguno nuevo.
+
 ## 2026-12-14 16:40 — Claude — Pantalla Buscar con el diseño «Radar» + foto de la pieza
 
 **Módulos:** Buscar (mecánico), inventario de tienda

@@ -29,7 +29,7 @@ function ConSesion() {
 
   if (u.rol === "mecanico") {
     return (
-      <Layout subtitulo={u.nombreTaller ?? undefined} pestanas={[{ a: "/", texto: "Buscar pieza" }, { a: "/solicitudes", texto: "Cotizaciones" }, { a: "/pedidos", texto: "Mis pedidos" }, { a: "/taller", texto: "Mi taller" }]}>
+      <Layout subtitulo={u.nombreTaller ?? undefined} pestanas={[{ a: "/", texto: "Inicio" }, { a: "/solicitudes", texto: "Cotizaciones" }, { a: "/pedidos", texto: "Mis pedidos" }, { a: "/taller", texto: "Mi taller" }]}>
         <Switch>
           <Route path="/" component={Buscar} />
           <Route path="/solicitudes/nueva" component={NuevaSolicitud} />
