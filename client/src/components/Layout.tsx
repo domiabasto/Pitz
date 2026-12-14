@@ -5,7 +5,7 @@ import { cerrarSesion } from "@/lib/sesion";
 export function Logo({ grande = false }: { grande?: boolean }) {
   return (
     <span className={`font-black tracking-tight ${grande ? "text-5xl" : "text-2xl"}`}>
-      <span className="text-white">PIT</span><span className="text-amarillo">Z</span>
+      <span className="text-white">BIRLO</span>
     </span>
   );
 }

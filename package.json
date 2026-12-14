@@ -1,9 +1,9 @@
 {
-  "name": "pitz",
+  "name": "birlo",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Pitz: marketplace de refaccionarias para mecánicos en Nuevo León, con envíos por DomiRider",
+  "description": "Birlo: marketplace de refaccionarias para mecánicos en Nuevo León, con envíos por DomiRider",
   "scripts": {
     "dev": "NODE_ENV=development tsx watch server/index.ts",
     "build": "vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",

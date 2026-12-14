@@ -1,5 +1,5 @@
 /**
- * Esquema de Pitz (MySQL + Drizzle).
+ * Esquema de Birlo (MySQL + Drizzle).
  * Regla: migraciones sólo aditivas una vez que haya datos reales.
  */
 import {
@@ -18,7 +18,7 @@ import {
 export const ROLES = ["mecanico", "refaccionaria", "admin"] as const;
 export type Rol = (typeof ROLES)[number];
 
-/** Cuentas: mecánicos (dueños de taller), personal de refaccionaria y admins de Pitz. */
+/** Cuentas: mecánicos (dueños de taller), personal de refaccionaria y admins de Birlo. */
 export const usuarios = mysqlTable("usuarios", {
   id: int("id").autoincrement().primaryKey(),
   rol: mysqlEnum("rol", ROLES).notNull(),
@@ -139,7 +139,7 @@ export const ORIGENES_PEDIDO = ["cotizacion", "inventario"] as const;
 /** Pedido confirmado: sale de una cotización aceptada o de comprar directo del inventario real. */
 export const pedidos = mysqlTable("pedidos", {
   id: int("id").autoincrement().primaryKey(),
-  codigo: varchar("codigo", { length: 20 }).notNull(), // PZ-XXXXXX, legible para tienda y mecánico
+  codigo: varchar("codigo", { length: 20 }).notNull(), // BR-XXXXXX, legible para tienda y mecánico
   origen: mysqlEnum("origen", ORIGENES_PEDIDO).notNull(),
   solicitudId: int("solicitudId"),
   cotizacionId: int("cotizacionId"),

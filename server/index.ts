@@ -12,7 +12,7 @@ async function main() {
   const app = express();
   app.disable("x-powered-by");
   app.use(express.json({ limit: "16mb" })); // el inventario en CSV puede pesar
-  app.get("/api/salud", (_req, res) => res.json({ ok: true, app: "pitz" }));
+  app.get("/api/salud", (_req, res) => res.json({ ok: true, app: "birlo" }));
   app.use("/api/trpc", createExpressMiddleware({ router: appRouter, createContext: crearContexto }));
 
   if (ENV.produccion) {
@@ -26,7 +26,7 @@ async function main() {
   }
 
   iniciarSincronizacion(getDb());
-  app.listen(ENV.puerto, () => console.log(`[Pitz] escuchando en http://localhost:${ENV.puerto}`));
+  app.listen(ENV.puerto, () => console.log(`[Birlo] escuchando en http://localhost:${ENV.puerto}`));
 }
 
 main().catch((e) => {

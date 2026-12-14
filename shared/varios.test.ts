@@ -29,9 +29,9 @@ describe("utilidades", () => {
     expect(totalesPedido(385.5, 2, 59.999)).toEqual({ subtotal: 771, envio: 60, total: 831 });
   });
 
-  it("código PZ legible", () => {
-    expect(codigoPedido(() => 0)).toBe("PZ-AAAAAA");
-    expect(codigoPedido()).toMatch(/^PZ-[A-HJ-NP-Z2-9]{6}$/);
+  it("código BR legible", () => {
+    expect(codigoPedido(() => 0)).toBe("BR-AAAAAA");
+    expect(codigoPedido()).toMatch(/^BR-[A-HJ-NP-Z2-9]{6}$/);
   });
 
   it("estado desde DomiRider nunca retrocede", () => {

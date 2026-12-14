@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
-/* Marca Pitz: negro, blanco y acentos amarillos */
+/* Marca Birlo: negro, blanco y acentos amarillos */
 @theme {
   --color-negro: #0a0a0a;
   --color-carbon: #1c1c1c;

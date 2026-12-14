@@ -1,6 +1,6 @@
 # AGENTS.md — Reglas para agentes (Manus y Claude)
 
-Mismas reglas que en `domiabasto/Domi`, adaptadas a Pitz:
+Mismas reglas que en `domiabasto/Domi`, adaptadas a Birlo:
 
 1. **Al empezar:** `git pull`, leer las últimas entradas de `BITACORA_AGENTES.md` y los pendientes de `todo.md`.
 2. **Al terminar:** entrada nueva ARRIBA en `BITACORA_AGENTES.md`, actualizar `todo.md`, commit y push. Ambos archivos sólo crecen.

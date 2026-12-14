@@ -21,7 +21,7 @@ async function envioPara(tienda: { latitud: string; longitud: string }, destino:
     try {
       return (await dr.cotizar(origen, destino)).envio;
     } catch (e) {
-      console.warn("[Pitz] cotización DomiRider falló; uso estimado", e);
+      console.warn("[Birlo] cotización DomiRider falló; uso estimado", e);
     }
   }
   return envioEstimado(await dr.tabulador(), distanciaKm(origen, destino));
@@ -136,7 +136,7 @@ export const pedidosRouter = router({
       }
       if (p.domiriderOrderId) {
         try {
-          await domirider().cancelar(p.domiriderOrderId, input.motivo || "El mecánico canceló en Pitz");
+          await domirider().cancelar(p.domiriderOrderId, input.motivo || "El mecánico canceló en Birlo");
         } catch (e: any) {
           throw new TRPCError({ code: "BAD_REQUEST", message: `No se pudo cancelar el envío: ${e?.message ?? "intenta de nuevo"}` });
         }

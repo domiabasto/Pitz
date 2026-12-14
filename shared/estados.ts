@@ -4,7 +4,7 @@ import type { EstadoPedido } from "../drizzle/schema";
 export type EstadoDomiRider = "pending" | "accepted" | "arrived_pickup" | "on_the_way" | "completed" | "cancelled";
 
 /**
- * Traduce el estado de DomiRider al del pedido Pitz. Nunca regresa un pedido a un estado anterior
+ * Traduce el estado de DomiRider al del pedido Birlo. Nunca regresa un pedido a un estado anterior
  * ni revive uno cancelado o entregado.
  */
 export function estadoPedidoDesdeDomiRider(actual: EstadoPedido, dr: string | null | undefined): EstadoPedido {

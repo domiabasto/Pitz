@@ -1,5 +1,22 @@
 # Bitácora de agentes — Pitz
 
+## 2026-12-14 16:55 — Claude — Cambio de nombre: Pitz → Birlo
+
+**Módulos:** textos de la app, código de pedido, cliente DomiRider, documentación
+**Rama / commit:** `claude/base-mvp` (PR #1)
+
+**Qué se hizo** (dueño 2026-12-14: «la aplicación se va a llamar Birlo, porque ya existe pitz»)
+- Textos, título, manifiesto, paquete y documentación dicen Birlo. El encabezado muestra «BIRLO» en texto mientras se diseña el logo.
+- Código de pedido `PZ-XXXXXX` → `BR-XXXXXX`; en DomiRider el pedido externo es `birlo_<id>` y el origen propuesto `birlo` (prefijo BR).
+- Sin cambios de colores ni ícono: el logo y la paleta (negro/amarillo vs azul/blanco) se deciden aparte.
+
+**Base de datos:** ninguna (la migración inicial no cambió de estructura).
+
+**Validación:** pnpm check ✅ · pnpm test ✅ · pnpm build ✅
+
+**Pendiente / para el otro agente**
+- Renombrar el repo en GitHub a `birlo` (lo hace el dueño) y cambiar `client/public/icono.svg` cuando esté el logo.
+
 ## 2026-12-14 16:15 — Claude — Base del MVP de Pitz
 
 **Módulos:** todo (repo nuevo)

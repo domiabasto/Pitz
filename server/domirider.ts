@@ -52,7 +52,7 @@ export class ErrorDomiRider extends Error {
 /** Cuerpo de POST /orders. Separado para probarlo sin red. */
 export function cuerpoCrearEnvio(d: DatosEnvio) {
   return {
-    externalOrderId: `pitz_${d.pedidoId}`,
+    externalOrderId: `birlo_${d.pedidoId}`,
     displayCode: d.codigo,
     originName: d.tienda.nombre,
     originPhone: d.tienda.telefono,
@@ -68,7 +68,7 @@ export function cuerpoCrearEnvio(d: DatosEnvio) {
     orderItems: [{ name: d.descripcion, quantity: d.cantidad, price: d.precioUnitario }],
     quotedDeliveryFee: d.envioCotizado,
     serviceType: "standard",
-    notes: [`Pitz ${d.codigo}: refacción para taller. Pagar ${d.subtotal.toFixed(2)} en mostrador.`, d.notas].filter(Boolean).join(" · "),
+    notes: [`Birlo ${d.codigo}: refacción para taller. Pagar ${d.subtotal.toFixed(2)} en mostrador.`, d.notas].filter(Boolean).join(" · "),
   };
 }
 
@@ -120,7 +120,7 @@ export function crearClienteDomiRider(opts: { url?: string; key?: string; fetchI
             };
           }
         } catch (e) {
-          console.warn("[Pitz] no se pudo leer el tabulador de DomiRider; uso el de respaldo", e);
+          console.warn("[Birlo] no se pudo leer el tabulador de DomiRider; uso el de respaldo", e);
         }
       }
       tabuladorCache = { t, hasta: Date.now() + 10 * 60_000 };
@@ -166,7 +166,7 @@ export function crearClienteDomiRider(opts: { url?: string; key?: string; fetchI
 
     async cancelar(deliveryOrderId: string, motivo: string): Promise<void> {
       await llamar("POST", `/orders/${encodeURIComponent(deliveryOrderId)}/cancel`, {
-        cancellationId: `pitz_cancel_${deliveryOrderId}`,
+        cancellationId: `birlo_cancel_${deliveryOrderId}`,
         reason: motivo,
       });
     },

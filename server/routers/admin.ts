@@ -1,4 +1,4 @@
-/** Admin de Pitz: alta de refaccionarias y su personal, y vista de pedidos. */
+/** Admin de Birlo: alta de refaccionarias y su personal, y vista de pedidos. */
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";

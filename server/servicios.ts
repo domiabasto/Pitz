@@ -21,7 +21,7 @@ export async function tiendaActiva(db: Db, id: number) {
   return t;
 }
 
-/** Inserta el pedido con un código PZ- único (reintenta si choca). */
+/** Inserta el pedido con un código BR- único (reintenta si choca). */
 export async function insertarPedido(db: Db, valores: Omit<typeof pedidos.$inferInsert, "codigo">): Promise<{ id: number; codigo: string }> {
   for (let i = 0; i < 5; i++) {
     const codigo = codigoPedido();
@@ -38,7 +38,7 @@ export async function insertarPedido(db: Db, valores: Omit<typeof pedidos.$infer
 /** Pide el repartidor a DomiRider para un pedido confirmado por la tienda. Guarda el error si falla (se puede reintentar). */
 export async function pedirRepartidor(db: Db, pedido: Pedido, dr: ClienteDomiRider = domirider()) {
   if (!dr.configurado()) {
-    await db.update(pedidos).set({ errorEnvio: "DomiRider no está configurado en Pitz." }).where(eq(pedidos.id, pedido.id));
+    await db.update(pedidos).set({ errorEnvio: "DomiRider no está configurado en Birlo." }).where(eq(pedidos.id, pedido.id));
     return;
   }
   if (pedido.domiriderOrderId) return;
@@ -70,7 +70,7 @@ export async function pedirRepartidor(db: Db, pedido: Pedido, dr: ClienteDomiRid
     }).where(eq(pedidos.id, pedido.id));
   } catch (e) {
     const msg = e instanceof ErrorDomiRider ? e.message : "Error al pedir repartidor.";
-    console.error(`[Pitz] pedido ${pedido.codigo}: no se pudo crear el envío`, e);
+    console.error(`[Birlo] pedido ${pedido.codigo}: no se pudo crear el envío`, e);
     await db.update(pedidos).set({ errorEnvio: msg.slice(0, 255) }).where(eq(pedidos.id, pedido.id));
   }
 }
@@ -92,7 +92,7 @@ export async function sincronizarPedido(db: Db, pedido: Pedido, dr: ClienteDomiR
     }).where(eq(pedidos.id, pedido.id));
     return e.repartidorLat != null && e.repartidorLng != null ? { lat: e.repartidorLat, lng: e.repartidorLng } : null;
   } catch (e) {
-    console.warn(`[Pitz] no se pudo consultar DomiRider para ${pedido.codigo}`, e);
+    console.warn(`[Birlo] no se pudo consultar DomiRider para ${pedido.codigo}`, e);
     return null;
   }
 }

@@ -53,7 +53,7 @@ export default function Entrar({ error }: { error?: string }) {
           <button className="btn-amarillo w-full" disabled={entrar.isPending || registrar.isPending || (modo === "registro" && !ubic)}>
             {modo === "entrar" ? "Entrar" : "Crear cuenta"}
           </button>
-          {modo === "entrar" && <p className="text-center text-xs text-gris">¿Eres refaccionaria? Pide tu acceso al equipo de Pitz.</p>}
+          {modo === "entrar" && <p className="text-center text-xs text-gris">¿Eres refaccionaria? Pide tu acceso al equipo de Birlo.</p>}
         </form>
       </div>
     </div>

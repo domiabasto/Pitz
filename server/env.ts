@@ -20,8 +20,8 @@ export function validarEnv() {
   const faltan: string[] = [];
   if (!ENV.databaseUrl) faltan.push("DATABASE_URL");
   if (!ENV.jwtSecret || ENV.jwtSecret.length < 24) faltan.push("JWT_SECRET (mínimo 24 caracteres)");
-  if (faltan.length) throw new Error(`[Pitz] Faltan variables de entorno: ${faltan.join(", ")}`);
+  if (faltan.length) throw new Error(`[Birlo] Faltan variables de entorno: ${faltan.join(", ")}`);
   if (!ENV.domiriderUrl || !ENV.domiriderKey) {
-    console.warn("[Pitz] DomiRider no configurado: los pedidos se crean pero sin pedir repartidor.");
+    console.warn("[Birlo] DomiRider no configurado: los pedidos se crean pero sin pedir repartidor.");
   }
 }

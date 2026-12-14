@@ -1,4 +1,4 @@
-# Pitz
+# Birlo
 
 Marketplace de refaccionarias para mecánicos en Nuevo León. El mecánico escribe la pieza y ve en un **mapa** las
 refaccionarias que la tienen, con **precio de la pieza + envío** y una **lista ordenada por lo que más le conviene**.
@@ -13,9 +13,9 @@ La pieza llega al taller en menos de una hora con **DomiRider**, o el mecánico 
    Envío / Paso a recoger.
 3. **Cotización como respaldo.** Si nadie tiene la pieza cargada, el mecánico pide cotización y las refaccionarias
    en el radio (15 km por defecto) contestan precio, marca y tiempo. Se ven en el mismo mapa y lista.
-4. **Pedido.** La tienda confirma que la pieza sigue ahí («Sí la tengo») y en ese momento Pitz pide el repartidor a
+4. **Pedido.** La tienda confirma que la pieza sigue ahí («Sí la tengo») y en ese momento Birlo pide el repartidor a
    DomiRider. Pago en efectivo: el repartidor paga la pieza en mostrador y cobra pieza + envío en el taller.
-5. **Seguimiento.** Pitz consulta a DomiRider cada 20 s y muestra repartidor, ubicación y estado.
+5. **Seguimiento.** Birlo consulta a DomiRider cada 20 s y muestra repartidor, ubicación y estado.
 
 Roles: **mecánico** (se registra solo), **refaccionaria** (alta por admin), **admin**.
 
@@ -38,7 +38,7 @@ Comandos: `pnpm check` (TypeScript), `pnpm test`, `pnpm build`, `pnpm start` (pr
 
 ## DomiRider
 
-Se conecta por la API externa de DomiRider (`DOMIRIDER_API_URL`, `DOMIRIDER_API_KEY`). Sin esas variables Pitz
+Se conecta por la API externa de DomiRider (`DOMIRIDER_API_URL`, `DOMIRIDER_API_KEY`). Sin esas variables Birlo
 funciona igual, pero no pide repartidores. Detalle y lo que falta del lado de DomiRider:
 [`docs/INTEGRACION_DOMIRIDER.md`](docs/INTEGRACION_DOMIRIDER.md).
 

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { crearClienteDomiRider, cuerpoCrearEnvio, ErrorDomiRider, type DatosEnvio } from "./domirider";
 
 const datos: DatosEnvio = {
-  pedidoId: 7, codigo: "PZ-ABC234",
+  pedidoId: 7, codigo: "BR-ABC234",
   tienda: { nombre: "Refacciones Lupita", telefono: "8111111111", direccion: "Av. Juárez 1", lat: 25.68, lng: -100.31 },
   taller: { nombre: "Taller Don Beto", telefono: "8122222222", direccion: "Calle 2", lat: 25.7, lng: -100.29 },
   descripcion: "Balatas", cantidad: 2, precioUnitario: 385, subtotal: 770, envioCotizado: 65,
@@ -15,7 +15,7 @@ function respuesta(cuerpo: unknown, status = 200) {
 describe("cliente DomiRider", () => {
   it("arma el pedido externo con el subtotal que el repartidor paga en tienda", () => {
     const c = cuerpoCrearEnvio(datos);
-    expect(c.externalOrderId).toBe("pitz_7");
+    expect(c.externalOrderId).toBe("birlo_7");
     expect(c.orderTotal).toBe(770);
     expect(c.quotedDeliveryFee).toBe(65);
     expect(c.originLatitude).toBe(25.68);
@@ -23,7 +23,7 @@ describe("cliente DomiRider", () => {
   });
 
   it("manda la llave y lee la respuesta de /orders", async () => {
-    const f = vi.fn(async () => respuesta({ success: true, deliveryOrderId: "DR-1", orderCode: "PZ-9", deliveryFee: 70, estimatedArrival: "2026-12-14T20:00:00.000Z" }, 201));
+    const f = vi.fn(async () => respuesta({ success: true, deliveryOrderId: "DR-1", orderCode: "BR-9", deliveryFee: 70, estimatedArrival: "2026-12-14T20:00:00.000Z" }, 201));
     const dr = crearClienteDomiRider({ url: "https://x.test/api/external/", key: "dr_live_k", fetchImpl: f as any });
     const r = await dr.crearEnvio(datos);
     expect(r).toMatchObject({ deliveryOrderId: "DR-1", envio: 70 });

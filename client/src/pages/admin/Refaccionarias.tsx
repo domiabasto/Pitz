@@ -34,7 +34,7 @@ export default function AdminRefaccionarias() {
             <div className="sm:col-span-2"><label className="etiqueta">Dirección</label><input className="campo" value={f.direccion} onChange={c("direccion")} required /></div>
             <div><label className="etiqueta">Municipio</label><input className="campo" value={f.municipio} onChange={c("municipio")} /></div>
             <div><label className="etiqueta">Sistema que usa (Aspel, Microsip…)</label><input className="campo" value={f.sistemaErp} onChange={c("sistemaErp")} /></div>
-            <div><label className="etiqueta">Comisión Pitz %</label><input className="campo" inputMode="decimal" value={f.comisionPct} onChange={c("comisionPct")} /></div>
+            <div><label className="etiqueta">Comisión Birlo %</label><input className="campo" inputMode="decimal" value={f.comisionPct} onChange={c("comisionPct")} /></div>
           </div>
           <ElegirUbicacion valor={ubic} onCambio={setUbic} />
           <p className="pt-2 font-semibold">Encargado (entra al panel de la tienda)</p>
