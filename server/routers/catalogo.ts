@@ -58,6 +58,7 @@ export const catalogoRouter = router({
           envio: envioEstimado(tabulador, km),
           minutos: minutosEstimados(km),
           corteInventario: tienda.ultimoCorteInventario ?? art.actualizadoAt,
+          fotoUrl: art.fotoUrl,
         });
       }
 

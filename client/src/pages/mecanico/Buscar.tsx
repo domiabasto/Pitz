@@ -1,54 +1,63 @@
-import { Search } from "lucide-react";
+import { Bike, Search, Store } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import type { Entrega, Resultado } from "@shared/ranking";
 import { ConfirmarPedido } from "@/components/ConfirmarPedido";
 import { Cargando, Error } from "@/components/Layout";
-import { Resultados } from "@/components/Resultados";
+import { Radar } from "@/components/Radar";
 import { trpc } from "@/lib/trpc";
 
+/** Pantalla Buscar con el diseño «Radar» (propuesta 01 elegida por el dueño el 2026-12-14). */
 export default function Buscar() {
   const [texto, setTexto] = useState("");
   const [q, setQ] = useState("");
+  const [entrega, setEntrega] = useState<Entrega>("envio");
   const [elegido, setElegido] = useState<{ r: Resultado; entrega: Entrega } | null>(null);
   const [, ir] = useLocation();
   const busqueda = trpc.catalogo.buscar.useQuery({ q }, { enabled: q.length >= 2 });
   const comprar = trpc.pedidos.comprarInventario.useMutation({ onSuccess: (p) => ir(`/pedidos/${p.id}`) });
+  const datos = q ? busqueda.data : undefined;
 
   return (
-    <div className="space-y-4">
-      <form onSubmit={(e) => { e.preventDefault(); setQ(texto.trim()); }} className="flex gap-2">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-3 text-gris" size={18} />
-          <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="¿Qué pieza buscas? Ej. balatas tsuru, 7701..." className="campo pl-9" autoFocus />
-        </div>
-        <button className="btn-negro">Buscar</button>
-      </form>
-
-      {!q && (
-        <div className="tarjeta bg-negro text-white">
-          <p className="text-lg font-bold">Escribe la pieza y te mostramos dónde está más barata.</p>
-          <p className="mt-1 text-sm text-white/70">Precio de la pieza, envío y tiempo de entrega de las refaccionarias cerca de tu taller. Si nadie la tiene cargada, pide cotización y te contestan en minutos.</p>
-        </div>
-      )}
-      {busqueda.isLoading && q && <Cargando texto="Buscando en las refaccionarias…" />}
-      <Error mensaje={busqueda.error?.message} />
-
-      {busqueda.data && (
-        <>
-          {busqueda.data.resultados.length > 0 ? (
-            <Resultados taller={busqueda.data.taller} resultados={busqueda.data.resultados} accion={(r, entrega) => setElegido({ r, entrega })} />
-          ) : (
-            <p className="tarjeta text-center">Ninguna refaccionaria tiene «{q}» cargada en su inventario cerca de ti.</p>
-          )}
-          <div className="tarjeta flex flex-col items-start gap-2 ring-2 ring-amarillo sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm">
-              <b>¿No la ves o quieres más opciones?</b> Pide cotización a {busqueda.data.tiendasCercanas} refaccionaria{busqueda.data.tiendasCercanas === 1 ? "" : "s"} en {busqueda.data.radioKm} km.
-            </p>
-            <Link href={`/solicitudes/nueva?pieza=${encodeURIComponent(q)}`} className="btn-amarillo whitespace-nowrap">Pedir cotización</Link>
+    <div className="-m-4 min-h-[calc(100dvh-6rem)] bg-negro">
+      <div className="mx-auto max-w-2xl">
+        <form onSubmit={(e) => { e.preventDefault(); setQ(texto.trim()); }} className="px-4 pb-3 pt-3">
+          <div className="flex h-14 items-center gap-2 rounded-[18px] border border-white/10 bg-carbon pl-4 pr-1.5 focus-within:border-amarillo">
+            <Search size={18} className="shrink-0 text-white/60" aria-hidden />
+            <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Pieza y vehículo. Ej. balatas tsuru 2012"
+              aria-label="¿Qué pieza buscas?" enterKeyHint="search" autoFocus
+              className="min-w-0 flex-1 bg-transparent text-base font-medium text-white outline-none placeholder:text-white/40" />
+            <div className="flex shrink-0 rounded-[13px] bg-negro p-[3px]" role="group" aria-label="Cómo la quieres">
+              {(["envio", "recoger"] as const).map((e) => (
+                <button key={e} type="button" onClick={() => setEntrega(e)} aria-pressed={entrega === e}
+                  className={`flex h-10 items-center gap-1.5 rounded-[10px] px-3 text-xs font-bold ${entrega === e ? "bg-amarillo text-negro" : "text-white/60"}`}>
+                  {e === "envio" ? <><Bike size={14} aria-hidden /> Envío</> : <><Store size={14} aria-hidden /> Recojo</>}
+                </button>
+              ))}
+            </div>
           </div>
-        </>
-      )}
+        </form>
+
+        {!q && (
+          <div className="px-4 pb-10 pt-6 text-white">
+            <p className="text-3xl font-black leading-tight tracking-tight">¿Qué pieza<br />necesitas hoy?</p>
+            <p className="mt-3 max-w-md text-white/70">Te mostramos en el mapa cuánto cuesta en cada refaccionaria cerca de tu taller, con envío y tiempo de llegada. La que más te conviene sale en <span className="font-semibold text-amarillo">amarillo</span>.</p>
+          </div>
+        )}
+        {q && busqueda.isLoading && <div className="text-white/70"><Cargando texto="Buscando en las refaccionarias…" /></div>}
+        {busqueda.error && <div className="px-4 pb-4"><Error mensaje={busqueda.error.message} /></div>}
+
+        {datos && (datos.resultados.length > 0 ? (
+          <Radar taller={datos.taller} resultados={datos.resultados} entrega={entrega} ocupado={comprar.isPending}
+            accion={(r, e) => setElegido({ r, entrega: e })}
+            pie={<Cotizar q={q} tiendas={datos.tiendasCercanas} radioKm={datos.radioKm} />} />
+        ) : (
+          <div className="space-y-4 px-4 pb-8 pt-4">
+            <p className="text-lg font-bold text-white">Ninguna refaccionaria tiene «{q}» cargada en su inventario cerca de ti.</p>
+            <Cotizar q={q} tiendas={datos.tiendasCercanas} radioKm={datos.radioKm} />
+          </div>
+        ))}
+      </div>
 
       {elegido && (
         <ConfirmarPedido
@@ -61,6 +70,17 @@ export default function Buscar() {
           onConfirmar={(cantidad) => comprar.mutate({ inventarioId: Number(elegido.r.id.replace("inv-", "")), cantidad, entrega: elegido.entrega })}
         />
       )}
+    </div>
+  );
+}
+
+function Cotizar({ q, tiendas, radioKm }: { q: string; tiendas: number; radioKm: number }) {
+  return (
+    <div className="flex flex-col items-start gap-3 rounded-2xl bg-amarillo p-4 text-negro sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-sm">
+        <b>¿No la ves o quieres más opciones?</b> Pide cotización a {tiendas} refaccionaria{tiendas === 1 ? "" : "s"} en {radioKm} km.
+      </p>
+      <Link href={`/solicitudes/nueva?pieza=${encodeURIComponent(q)}`} className="btn-negro whitespace-nowrap">Pedir cotización</Link>
     </div>
   );
 }

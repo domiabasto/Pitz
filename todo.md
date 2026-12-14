@@ -19,3 +19,6 @@
 - [ ] Mercado Pago
 - [ ] Apps Android/iOS (Capacitor) cuando la web esté probada
 - [ ] Proveedor de mosaicos de mapa propio si crece el uso (MapTiler/Stadia)
+- [x] Pantalla Buscar con diseño «Radar» (propuesta 01) y foto de la pieza en resultados
+- [ ] Subir/cambiar la foto de una pieza desde el panel de la tienda (hoy sólo por CSV)
+- [ ] Aplicar migración 0001_foto_inventario al publicar

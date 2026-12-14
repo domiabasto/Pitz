@@ -18,6 +18,7 @@ export type Resultado = {
   envio: number; // estimado
   minutos: number; // estimado
   corteInventario: Date | null; // cuándo se actualizó ese inventario
+  fotoUrl?: string | null; // foto de la pieza, si la tienda la mandó
 };
 
 export type Orden = "mejor" | "total" | "precio" | "envio" | "cerca";
