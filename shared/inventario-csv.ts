@@ -3,6 +3,7 @@
  * Columnas reconocidas (encabezado, en cualquier orden, sin importar acentos/mayúsculas):
  *   clave|sku|codigo · descripcion|producto|articulo · marca · numero de parte|no parte|parte
  *   aplicacion|aplicaciones · precio|precio publico · existencia|existencias|stock|cantidad
+ *   foto|imagen|url foto (opcional; sólo se aceptan ligas https)
  * Acepta coma, punto y coma o tabulador como separador.
  */
 import { normalizarTexto } from "./texto";
@@ -15,6 +16,7 @@ export type FilaInventario = {
   aplicaciones: string | null;
   precio: number;
   existencia: number;
+  fotoUrl: string | null;
 };
 
 export type ResultadoCsv = { filas: FilaInventario[]; errores: string[] };
@@ -27,6 +29,7 @@ const ALIAS: Record<keyof FilaInventario, string[]> = {
   aplicaciones: ["aplicacion", "aplicaciones", "vehiculos"],
   precio: ["precio", "precio publico", "precio venta", "precio 1"],
   existencia: ["existencia", "existencias", "stock", "cantidad", "inventario"],
+  fotoUrl: ["foto", "imagen", "url foto", "foto url", "url imagen", "imagen url"],
 };
 
 function separador(linea: string): string {
@@ -49,6 +52,16 @@ export function partirLinea(linea: string, sep: string): string[] {
   }
   out.push(actual);
   return out.map((s) => s.trim());
+}
+
+/** Sólo ligas https bien formadas (la foto se muestra tal cual en la app). */
+export function fotoValida(s: string): string | null {
+  if (!s || s.length > 500) return null;
+  try {
+    return new URL(s).protocol === "https:" ? s : null;
+  } catch {
+    return null;
+  }
 }
 
 function numero(s: string | undefined): number {
@@ -93,6 +106,7 @@ export function leerInventarioCsv(contenido: string, maxFilas = 50_000): Resulta
       aplicaciones: v("aplicaciones") || null,
       precio: Math.round(precio * 100) / 100,
       existencia,
+      fotoUrl: fotoValida(v("fotoUrl")),
     });
   }
   return { filas, errores: errores.slice(0, 50) };

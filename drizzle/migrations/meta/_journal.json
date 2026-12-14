@@ -8,6 +8,13 @@
       "when": 1797285905916,
       "tag": "0000_inicial",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1797287358911,
+      "tag": "0001_foto_inventario",
+      "breakpoints": true
     }
   ]
 }

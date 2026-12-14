@@ -1,0 +1,1 @@
+ALTER TABLE `inventario` ADD `fotoUrl` varchar(500);

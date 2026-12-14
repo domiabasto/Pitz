@@ -1,5 +1,34 @@
 # Bitácora de agentes — Pitz
 
+## 2026-12-14 16:40 — Claude — Pantalla Buscar con el diseño «Radar» + foto de la pieza
+
+**Módulos:** Buscar (mecánico), inventario de tienda
+**Rama / commit:** `claude/project-thread-7rktup` (sale de `claude/base-mvp`, PR hacia esa rama)
+
+**Qué se hizo** (dueño 2026-12-14: de 10 propuestas eligió la 01 «Radar»; pidió que los resultados traigan foto del producto)
+- Buscar: fondo negro, buscador con selector Envío/Recojo, mapa noche (mosaicos OSM invertidos con CSS, sin costo) y hoja blanca con la opción que más conviene: foto, total, desglose, minutos, distancia, diferencia contra la más barata y botón «Pedir · llega h:mm». Tocar un pin o un renglón cambia la tarjeta («Seleccionada»).
+- Orden (te conviene, total, pieza, envío, distancia) y filtros (marca, precio máximo) en chips; lista compacta con foto.
+- Foto de la pieza: columna opcional `foto|imagen|url foto` en el CSV de inventario (sólo ligas https); sin foto se ve un ícono neutro.
+- Cotizaciones siguen con `Resultados` (lista clásica), no se tocaron.
+
+**Archivos clave**
+- `client/src/components/Radar.tsx` — nueva pantalla de resultados
+- `client/src/components/FotoPieza.tsx` — foto con respaldo
+- `client/src/pages/mecanico/Buscar.tsx` — usa Radar
+- `client/src/components/Mapa.tsx`, `client/src/index.css` — props `oscuro`, `clase`, `relleno` y estilos del mapa noche
+- `shared/inventario-csv.ts`, `server/routers/tienda.ts`, `server/routers/catalogo.ts`, `shared/ranking.ts` — `fotoUrl`
+
+**Base de datos:** migración `0001_foto_inventario.sql` (aditiva: `ALTER TABLE inventario ADD fotoUrl varchar(500)`), no aplicada en ningún servidor.
+
+**Validación:** pnpm check ✅ · pnpm test 25 ✅ (nueva prueba de foto en CSV) · pnpm build ✅ · revisión en navegador 390×844 con datos simulados (envío, recojo, selección desde la lista). Archivos de prueba borrados, no se subieron.
+
+**Pendiente / para el otro agente**
+- Aplicar `0001` al publicar (`pnpm db:migrate`).
+- Que las tiendas manden la foto en su CSV (o subirla desde el panel, pendiente).
+
+**Riesgos o cosas a NO tocar**
+- El modo noche es un filtro CSS sobre los mosaicos de OSM; si se cambia de proveedor de mosaicos, revisar que se siga viendo bien.
+
 ## 2026-12-14 16:15 — Claude — Base del MVP de Pitz
 
 **Módulos:** todo (repo nuevo)

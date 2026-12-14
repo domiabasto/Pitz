@@ -69,6 +69,7 @@ export const inventario = mysqlTable("inventario", {
   // Texto normalizado para buscar (minúsculas, sin acentos): descripción + marca + número de parte + aplicaciones
   textoBusqueda: text("textoBusqueda").notNull(),
   aplicaciones: text("aplicaciones"), // «Nissan Tsuru 1992-2017», libre por ahora
+  fotoUrl: varchar("fotoUrl", { length: 500 }), // foto de la pieza (https), viene del CSV de la tienda
   precio: decimal("precio", { precision: 10, scale: 2 }).notNull(),
   existencia: int("existencia").notNull(),
   actualizadoAt: timestamp("actualizadoAt").defaultNow().notNull(),

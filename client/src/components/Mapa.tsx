@@ -13,6 +13,7 @@ export type PinMapa = { id: string; lat: number; lng: number; etiqueta: string; 
 
 export function Mapa({
   centro, pines = [], activo, onPin, onClicMapa, alto = "h-72", marcarCentro = true, ajustar = true,
+  oscuro = false, clase = "rounded-2xl ring-1 ring-negro/10", relleno = [40, 40],
 }: {
   centro: { lat: number; lng: number };
   pines?: PinMapa[];
@@ -22,6 +23,12 @@ export function Mapa({
   alto?: string;
   marcarCentro?: boolean;
   ajustar?: boolean;
+  /** Mosaicos de OSM en modo noche (filtro CSS, sin costo extra). */
+  oscuro?: boolean;
+  /** Clases del contenedor (bordes, sombra). */
+  clase?: string;
+  /** Margen en px [x, y] al encuadrar los pines. */
+  relleno?: [number, number];
 }) {
   const div = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
@@ -61,11 +68,11 @@ export function Mapa({
     }
     if (ajustar && pines.length) {
       const b = L.latLngBounds([[centro.lat, centro.lng], ...pines.map((p) => [p.lat, p.lng] as [number, number])]);
-      m.fitBounds(b, { padding: [40, 40], maxZoom: 15 });
+      m.fitBounds(b, { padding: relleno, maxZoom: 15 });
     } else if (!pines.length) {
       m.setView([centro.lat, centro.lng], m.getZoom());
     }
   }, [centro.lat, centro.lng, pines, activo, onPin, marcarCentro, ajustar]);
 
-  return <div ref={div} className={`${alto} w-full overflow-hidden rounded-2xl ring-1 ring-negro/10`} />;
+  return <div ref={div} className={`${alto} w-full overflow-hidden ${clase} ${oscuro ? "mapa-oscuro" : ""}`} />;
 }
