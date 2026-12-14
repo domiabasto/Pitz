@@ -6,13 +6,15 @@
   "description": "Pitz: marketplace de refaccionarias para mecánicos en Nuevo León, con envíos por DomiRider",
   "scripts": {
     "dev": "NODE_ENV=development tsx watch server/index.ts",
-    "build": "vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
+    "build": "vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist && esbuild scripts/migrar.ts scripts/sembrar-demo.ts --platform=node --packages=external --bundle --format=esm --outdir=dist/scripts",
     "start": "NODE_ENV=production node dist/index.js",
     "check": "tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrar.ts",
-    "crear-admin": "tsx scripts/crear-admin.ts"
+    "crear-admin": "tsx scripts/crear-admin.ts",
+    "start:preview": "node dist/scripts/migrar.js && node dist/scripts/sembrar-demo.js && NODE_ENV=production node dist/index.js",
+    "sembrar-demo": "tsx scripts/sembrar-demo.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.2",
@@ -48,5 +50,9 @@
     "typescript": "5.9.3",
     "vite": "^7.1.7",
     "vitest": "^2.1.4"
-  }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.28.0"
 }

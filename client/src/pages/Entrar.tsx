@@ -18,6 +18,7 @@ export default function Entrar({ error }: { error?: string }) {
     if (modo === "entrar") entrar.mutate({ telefono: f.telefono, password: f.password });
     else if (ubic) registrar.mutate({ ...f, latitud: ubic.lat, longitud: ubic.lng });
   };
+  const demo = trpc.auth.demo.useQuery(undefined, { staleTime: Infinity, retry: false }).data;
   const err = entrar.error?.message ?? registrar.error?.message ?? error;
 
   return (
@@ -53,6 +54,20 @@ export default function Entrar({ error }: { error?: string }) {
           <button className="btn-amarillo w-full" disabled={entrar.isPending || registrar.isPending || (modo === "registro" && !ubic)}>
             {modo === "entrar" ? "Entrar" : "Crear cuenta"}
           </button>
+          {modo === "entrar" && demo?.activo && (
+            <div className="rounded-xl border border-amarillo/60 bg-amarillo/10 p-3 text-sm">
+              <p className="font-semibold">Vista previa · datos de prueba</p>
+              <p className="mt-1 text-xs text-gris">Entra con una cuenta demo{demo.envioSimulado ? "; el repartidor es simulado" : ""}.</p>
+              <div className="mt-2 grid grid-cols-3 gap-1">
+                {demo.cuentas.map((c) => (
+                  <button type="button" key={c.telefono} className="rounded-lg bg-negro py-2 text-xs font-semibold text-white disabled:opacity-50"
+                    disabled={entrar.isPending} onClick={() => entrar.mutate({ telefono: c.telefono, password: demo.password })}>
+                    {c.etiqueta}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {modo === "entrar" && <p className="text-center text-xs text-gris">¿Eres refaccionaria? Pide tu acceso al equipo de Pitz.</p>}
         </form>
       </div>

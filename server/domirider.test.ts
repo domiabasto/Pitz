@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { crearClienteSimulado, estadoSimulado } from "./domirider-simulado";
 import { crearClienteDomiRider, cuerpoCrearEnvio, ErrorDomiRider, type DatosEnvio } from "./domirider";
 
 const datos: DatosEnvio = {
@@ -53,5 +54,29 @@ describe("cliente DomiRider", () => {
 
   it("sin configurar no está activo", () => {
     expect(crearClienteDomiRider({ url: "", key: "" }).configurado()).toBe(false);
+  });
+});
+
+describe("DomiRider simulado (vista previa)", () => {
+  it("avanza el estado con el tiempo", () => {
+    expect(estadoSimulado(0)).toBe("pending");
+    expect(estadoSimulado(2)).toBe("accepted");
+    expect(estadoSimulado(6)).toBe("on_the_way");
+    expect(estadoSimulado(30)).toBe("completed");
+  });
+  it("crea un envío y lo reporta entregado a los 12 min", async () => {
+    let ahora = 1_800_000_000_000;
+    const dr = crearClienteSimulado(() => ahora);
+    const punto = { nombre: "x", telefono: "8100000000", direccion: "x" };
+    const e = await dr.crearEnvio({
+      pedidoId: 7, codigo: "PZ-ABC123", descripcion: "Balatas", cantidad: 1, precioUnitario: 100, subtotal: 100, envioCotizado: 50,
+      tienda: { ...punto, lat: 25.67, lng: -100.31 }, taller: { ...punto, lat: 25.7, lng: -100.35 },
+    });
+    expect(e.deliveryOrderId).toMatch(/^sim_7_/);
+    expect((await dr.estado(e.deliveryOrderId)).estadoReal).toBe("pending");
+    ahora += 13 * 60_000;
+    const fin = await dr.estado(e.deliveryOrderId);
+    expect(fin.estadoReal).toBe("completed");
+    expect(fin.repartidorLat).toBeCloseTo(25.7);
   });
 });

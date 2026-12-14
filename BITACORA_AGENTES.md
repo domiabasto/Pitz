@@ -1,5 +1,31 @@
 # Bitácora de agentes — Pitz
 
+## 2026-12-14 23:20 — Claude — Vista previa pública en Railway (datos demo + DomiRider simulado)
+
+**Módulos:** Servidor, Entrar, despliegue
+**Rama / commit:** `claude/project-thread-h81d0s` (sale de `claude/project-thread-7rktup`, PR hacia esa rama)
+
+**Qué se hizo** (dueño 2026-12-14: «publicar cambios en un dominio público para ver cambios y la app»)
+- `railway.json` + `pnpm start:preview`: migraciones → datos demo → servidor. El build ahora también empaqueta `scripts/migrar.ts` y `scripts/sembrar-demo.ts` en `dist/scripts/`.
+- `MODO_DEMO=1`: `scripts/sembrar-demo.ts` crea 4 refaccionarias demo en Monterrey, 12 artículos y cuentas mecánico/tienda/admin (`demo1234`); Entrar muestra botones para usarlas (`auth.demo`).
+- `DOMIRIDER_SIMULADO=1`: `server/domirider-simulado.ts`, el envío avanza solo con el tiempo (~12 min hasta entregado) y mueve al repartidor de la tienda al taller.
+- Guía para el dueño: `docs/DESPLIEGUE_RAILWAY.md`.
+
+**Archivos clave**
+- `server/domirider-simulado.ts`, `server/domirider.ts` (elige simulado por variable), `server/env.ts`
+- `scripts/sembrar-demo.ts`, `shared/demo.ts`, `server/routers/auth.ts`, `client/src/pages/Entrar.tsx`
+- `railway.json`, `package.json` (build, `start:preview`, `engines`, `packageManager`)
+
+**Base de datos:** ninguna migración nueva. Los datos demo sólo se crean con `MODO_DEMO=1`.
+
+**Validación:** pnpm check ✅ · pnpm test 27 ✅ · pnpm build ✅ · `pnpm start:preview` contra MariaDB local: migra, siembra, entrar con botón demo, Radar con 4 tiendas, compra + confirmación de tienda crea envío simulado. Base local borrada.
+
+**Pendiente / para el otro agente**
+- El dueño crea el proyecto en Railway (pasos en la guía). Cuando se integre a `main`, cambiar la rama en Railway.
+
+**Riesgos o cosas a NO tocar**
+- Nunca poner `MODO_DEMO=1` ni `DOMIRIDER_SIMULADO=1` en producción.
+
 ## 2026-12-14 17:10 — Claude — Inicio sin mapa; el Radar se abre al buscar
 
 **Módulos:** Buscar / Inicio (mecánico)
