@@ -6,6 +6,7 @@
  */
 import { ENV } from "./env";
 import { TABULADOR_RESPALDO, type Tabulador } from "../shared/envio-estimado";
+import { crearClienteSimulado } from "./domirider-simulado";
 
 type Fetch = typeof fetch;
 type Punto = { lat: number; lng: number };
@@ -176,5 +177,5 @@ export function crearClienteDomiRider(opts: { url?: string; key?: string; fetchI
 export type ClienteDomiRider = ReturnType<typeof crearClienteDomiRider>;
 let cliente: ClienteDomiRider | null = null;
 export function domirider(): ClienteDomiRider {
-  return (cliente ??= crearClienteDomiRider());
+  return (cliente ??= ENV.domiriderSimulado ? crearClienteSimulado() : crearClienteDomiRider());
 }

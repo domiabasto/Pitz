@@ -4,7 +4,9 @@ import { z } from "zod";
 import { refaccionarias, usuarios } from "../../drizzle/schema";
 import { coordenadaValida } from "../../shared/geo";
 import { firmarSesion, hashPassword, normalizarTelefono, verificarPassword } from "../auth";
+import { CUENTAS_DEMO, PASSWORD_DEMO } from "../../shared/demo";
 import { getDb } from "../db";
+import { ENV } from "../env";
 import { conSesion, mecanico, publico, router } from "../trpc";
 
 const telefono = z.string().transform(normalizarTelefono).refine((t) => /^\d{10}$/.test(t), "Escribe un teléfono de 10 dígitos.");
@@ -15,6 +17,11 @@ const ubicacion = z.object({
 }).refine((u) => coordenadaValida(u.latitud, u.longitud), "Marca la ubicación del taller.");
 
 export const authRouter = router({
+  /** En la vista previa pública (MODO_DEMO=1) la pantalla de entrar ofrece las cuentas demo. */
+  demo: publico.query(() => (ENV.modoDemo
+    ? { activo: true as const, password: PASSWORD_DEMO, cuentas: Object.values(CUENTAS_DEMO), envioSimulado: ENV.domiriderSimulado }
+    : { activo: false as const })),
+
   registrarMecanico: publico
     .input(z.object({
       nombre: z.string().trim().min(2).max(120),

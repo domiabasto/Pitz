@@ -7,7 +7,9 @@
 - [x] Solicitudes de cotización y respuesta de tiendas en el radio
 - [x] Pedido: la tienda confirma existencia → se pide repartidor a DomiRider; seguimiento cada 20 s
 - [ ] Domi: perfil de origen `pitz` (prefijo PZ) y llave `dr_live_` con source `pitz` (ver docs/INTEGRACION_DOMIRIDER.md)
-- [ ] Dueño: decidir dónde se publica Pitz (dominio, servidor, base de datos)
+- [ ] Dueño: decidir dónde se publica Pitz (dominio, servidor, base de datos) — vista previa lista para Railway (docs/DESPLIEGUE_RAILWAY.md)
+- [x] Vista previa pública: config Railway, datos demo (`MODO_DEMO`) y DomiRider simulado (`DOMIRIDER_SIMULADO`)
+- [ ] Dueño: crear el proyecto en Railway (pasos en docs/DESPLIEGUE_RAILWAY.md)
 - [ ] Dueño: modelo de cobro (comisión % a la refaccionaria o cuota mensual); hoy sólo se guarda `comisionPct`
 
 ## Siguiente
