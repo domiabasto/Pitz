@@ -1,0 +1,11 @@
+{
+  "name": "Pitz",
+  "short_name": "Pitz",
+  "description": "Refacciones de todas las refaccionarias de Nuevo León, en tu taller en menos de una hora.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "lang": "es-MX",
+  "icons": [{ "src": "/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
